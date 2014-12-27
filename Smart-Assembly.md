@@ -1,3 +1,3 @@
 This applies to the Smart Assembly language which can be assembled using the KScript.Assembler.SmartAssembler class.
 
-The basic assembly language requires that all instructions be written in their original forms. For example, pop' and 'poprx' are identical except thatpoprxdoes not store a value anywhere. Contextually, both could be represented bypop, and whetherpoprx` is used or not can be determined by whether there's a register that follows the instruction. This is how Smart Assembly works.
+The basic assembly language requires that all instructions be written in their original forms. For example, `pop` and `poprx` are identical except that `poprx` does not store a value anywhere. Contextually, both could be represented by `pop`, and whether `poprx` is used or not can be determined by whether there's a register that follows the instruction. This is how Smart Assembly works.
