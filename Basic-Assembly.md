@@ -1,0 +1,1 @@
+This guide applies to the assembly language associated with the assembler located in the KScript.Assembler.Assemble class. This differs from the Smart Assembly language which has additional features.
