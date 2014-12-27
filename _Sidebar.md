@@ -1,3 +1,3 @@
-**Assembly Languages**  
-[Basic Assembly](Basic Assembly)  
-[Smart Assembly](Smart Assembly)
+**Assembly Languages**
+* [Basic Assembly](Basic Assembly)
+* [Smart Assembly](Smart Assembly)
