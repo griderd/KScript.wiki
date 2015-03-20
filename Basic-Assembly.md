@@ -17,18 +17,18 @@ Example:
     type name value
 Example:
 
-    int foo 10
+    word foo 10
 
 ## Variable declaration with signedness and value
     signedness type name value
 Example:
 
-    signed int foo 10
-    unsigned int bar 12
+    signed word foo 10
+    unsigned word bar 12
 
 ## Array declarations based on above
 Format: _signedness type_ array _elementCount name value0 value1 value2..._  
 Examples:
 
-    int array 3 foo 1 2 3
+    word array 3 foo 1 2 3
     unsigned byte array bar "This is a string."
