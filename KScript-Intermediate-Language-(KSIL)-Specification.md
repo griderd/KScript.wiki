@@ -1,0 +1,1 @@
+The KScript Intermediate Language is a language that can be translated directly into assembly. Other languages may be compiled into the KScript Intermediate Language, then the ILCompiler may be used to compile the code into machine language.
