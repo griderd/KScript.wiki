@@ -84,3 +84,33 @@ This is a function named `main`, and takes two parameters: a 32-bit integer call
 
 Functions may return any of the basic data types, including: byte, sbyte, int, uint, long, ulong, float, double, and string. **These types are hardware-dependent on this level and not all types may be supported by the hardware being run!**
 
+Functions may be declared only in the global scope.
+
+Functions may contain declarations and statements.
+
+## Returns
+Any function that returns non-void must call the `return` keyword. Any instance where this does not occur will result an a syntax error.
+
+# Statements
+Statements can be made inside of functions that change the state of the program. These statements may only be made inside of function blocks or their children.
+
+Statements are either branching statements or expression statements.
+
+## Branching Statements
+Branching statements allow the code to make decisions or loop. Each branching statement introduces a new block. Supported statements are the `if-else` statement, the `while` loop, and `do-while` loop. 
+
+```
+if (condition)
+    // Code to execute iff condition is true
+else
+    // Code to execute iff condition is false
+endif
+
+while (condition)
+    // Code to execute iff condition is true
+endloop
+
+do
+    // Code to execute at least once, and while condition is true
+while (condition)
+```
