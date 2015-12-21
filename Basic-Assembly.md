@@ -11,7 +11,7 @@ Variables are defined by optional signedness, type, name, and optional value. Ar
     type name
 Example:
 
-    int foo
+    word foo
 
 ## Variable declaration with default signedness, with value
     type name value
