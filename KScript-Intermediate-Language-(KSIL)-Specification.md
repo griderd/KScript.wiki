@@ -175,5 +175,6 @@ This assumes that you have some sort of standard library attached that uses a `p
 
 function main() returns void
     print("Hello World!");
+    return;  // Best practices calls for having a return regardless of return type.
 endfunction
 ```
