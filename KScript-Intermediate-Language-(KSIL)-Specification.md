@@ -32,6 +32,37 @@ void
 null
 asm
 endasm
+true
+false
+```
+# Blocks and Scope
+KSIL programs are broken into blocks, each of which have a variable scope. A function, if-statement, loop, inline assembly block, or any other kind of block, can be identified by a keyword declaring the type of block, followed by code inside the block, and ending with `end___`, where the blank is the type of block. For example, a function block always begins with the keyword `function` and ends with `endfunction`, and a while-loop begins with `while` and ends with `endloop`. Do-while loops get more complicated, but they are described in more detail later.
+
+Variables declared inside a block are local to the block itself, and may not be accessed outside of that block. By contrast, a variable declared inside of a block is accessible to blocks inside of the same block. For example:
+```
+function ValueEqualsFive(int value) returns int
+    // these are known to the language as true and false, but why not.
+    int yes = 1;
+    int no = 0;
+
+    if (value == 5)
+        int foo = 100;
+        return yes;  // this is okay, yes is declared in the parent scope.
+    endif
+
+    foo = 101;  // this won't work, foo is declared out-of-scope.
+    return no;  // this will work, no is declared in the local scope.
+endfunction
+```
+
+There **MAY NOT** be code or comments written on the same line as a block declaration, or the ending statement of a block. A block declaration or ending statement must exist on their own lines.
+``` 
+// This is legal:
+function foo() returns void
+endfunction    
+
+function bar() returns void // This is not legal
+endfunction                 // And neither is this
 ```
 # Functions
 The basic unit of a KSIL program is the function. A function declaration must start with the keyword `function`, followed by the name of the function, the parameter list, then the keyword `returns` and the return type.
@@ -51,4 +82,5 @@ int main(int paramCount, char** params)
 ```
 This is a function named `main`, and takes two parameters: a 32-bit integer called `paramCount` and an array of character strings called `params`. The function may only return a 32-bit integer.
 
+Functions may return any of the basic data types, including: byte, sbyte, int, uint, long, ulong, float, double, and string. **These types are hardware-dependent on this level and not all types may be supported by the hardware being run!**
 
