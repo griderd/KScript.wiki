@@ -39,7 +39,7 @@ false
 KSIL programs are broken into blocks, each of which have a variable scope. A function, if-statement, loop, inline assembly block, or any other kind of block, can be identified by a keyword declaring the type of block, followed by code inside the block, and ending with `end___`, where the blank is the type of block. For example, a function block always begins with the keyword `function` and ends with `endfunction`, and a while-loop begins with `while` and ends with `endloop`. Do-while loops get more complicated, but they are described in more detail later.
 
 Variables declared inside a block are local to the block itself, and may not be accessed outside of that block. By contrast, a variable declared inside of a block is accessible to blocks inside of the same block. For example:
-```
+```c
 function ValueEqualsFive(int value) returns int
     // these are known to the language as true and false, but why not.
     int yes = 1;
@@ -56,7 +56,7 @@ endfunction
 ```
 
 There **MAY NOT** be code or comments written on the same line as a block declaration, or the ending statement of a block. A block declaration or ending statement must exist on their own lines.
-``` 
+```c
 // This is legal:
 function foo() returns void
 endfunction    
@@ -68,7 +68,7 @@ endfunction                 // And neither is this
 The basic unit of a KSIL program is the function. A function declaration must start with the keyword `function`, followed by the name of the function, the parameter list, then the keyword `returns` and the return type.
 
 In KSIL:
-```
+```c
 function main(int paramCount, string[] params) returns int
 
 endfunction
@@ -99,7 +99,7 @@ Statements are either branching statements or expression statements.
 ## Branching Statements
 Branching statements allow the code to make decisions or loop. Each branching statement introduces a new block. Supported statements are the `if-else` statement, the `while` loop, and `do-while` loop. 
 
-```
+```c
 if (condition)
     // Code to execute iff condition is true
 else
@@ -132,7 +132,7 @@ else
 }
 ```
 Is equivalent to, in KSIL:
-```
+```c
 if (foo)
     // Code
 else
@@ -143,3 +143,26 @@ else
     endif
 endif
 ```
+
+In all cases, conditional expressions must resolve to a single integer value, where zero is false and non-zero is true.
+
+## Variable Declarations
+Variable declarations are written as they are in C/C++. First the data type is listed, followed by the identifier, and if the programmer chooses, the variable may be initialized with a value. An uninitialized variable will result in a warning, but this may be ignored.
+
+> **type** ***identifier*** = *value***;**
+
+```c
+int myVar = 5;
+byte otherVar;  // Uninitialized variable
+
+// Arrays 
+int myArray[] = { 1, 2, 3, 4, 5 };
+
+// Strings
+string str = "Hello World!";
+```
+
+One difference between C and KSIL is that c-strings are automatically provided as a type, and they do not need to be null-terminated; the compiler will add a null terminator for you.
+
+## Expressions
+The other type of supported statement is an expression. Expressions are used for calling functions and/or changing variable states. Expressions are written just as they are in C/C++.
