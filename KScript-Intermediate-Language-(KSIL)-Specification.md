@@ -114,3 +114,32 @@ do
     // Code to execute at least once, and while condition is true
 while (condition)
 ```
+In the case of the `do-while` loop, the `while` statement acts as an `endloop` and defines the end of scope. NOTE: The condition expression is outside of the scope of the loop's block.
+
+KSIL does not have support for `if-else-if` statements in the normal C/C++ sense. In C:
+```c
+if (foo)
+{
+    /* Code */
+}
+else if (bar)
+{
+    /* Other code */
+}
+else
+{
+    /* More code */
+}
+```
+Is equivalent to, in KSIL:
+```
+if (foo)
+    // Code
+else
+    if (bar)
+        // Other code
+    else
+        // Mode code
+    endif
+endif
+```
