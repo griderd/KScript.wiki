@@ -166,3 +166,14 @@ One difference between C and KSIL is that c-strings are automatically provided a
 
 ## Expressions
 The other type of supported statement is an expression. Expressions are used for calling functions and/or changing variable states. Expressions are written just as they are in C/C++.
+
+# Hello World Program
+This assumes that you have some sort of standard library attached that uses a `print()` function to print strings to the screen.
+
+```c
+#include stdlib
+
+function main() returns void
+    print("Hello World!");
+endfunction
+```
